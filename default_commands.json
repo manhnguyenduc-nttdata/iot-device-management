@@ -22,6 +22,16 @@
     }
   },
   {
+    "name": "Handshake",
+    "payload": {
+      "action": "handshake",
+      "clientId": "550e8400-e29b-41d4-a716-446655440000",
+      "protocolVersion": "1.0",
+      "timestamp": "2026-03-27T12:00:00Z",
+      "capabilities": ["ping", "subscribe", "echo"]
+    }
+  },
+  {
     "name": "Echo",
     "payload": {
       "action": "echo",

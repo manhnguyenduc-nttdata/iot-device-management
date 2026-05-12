@@ -1,5 +1,7 @@
 import json
 import threading
+import uuid
+from datetime import datetime, timezone
 from typing import Callable, Optional
 
 from websocket import WebSocketApp
@@ -77,6 +79,17 @@ class WebSocketManager:
     def _on_open(self, _ws) -> None:
         self._set_connected(True)
         self.logger.log("WebSocket connected.")
+        self._send_automatic_handshake()
+
+    def _send_automatic_handshake(self) -> None:
+        handshake_payload = {
+            "action": "handshake",
+            "clientId": str(uuid.uuid4()),
+            "protocolVersion": "1.0",
+            "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+            "capabilities": ["ping", "subscribe", "echo"],
+        }
+        self.send_json(handshake_payload)
 
     def _on_message(self, _ws, message: str) -> None:
         if self.on_message:
